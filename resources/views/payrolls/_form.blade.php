@@ -1,0 +1,15 @@
+@csrf
+<div class="row">
+    <div class="col-md-4"><div class="form-floating mb-3"><select name="employee_id" class="form-control" required><option value="">اختر الموظف</option>@foreach ($employees as $employee)<option value="{{ $employee->id }}" @selected(old('employee_id', $payroll?->employee_id) == $employee->id)>{{ $employee->name }} - {{ $employee->email }}</option>@endforeach</select><label>الموظف</label></div></div>
+    <div class="col-md-4"><div class="form-floating mb-3"><input type="month" name="period_month" class="form-control" value="{{ old('period_month', $payroll?->period_month?->format('Y-m') ?? today()->format('Y-m')) }}" required><label>شهر الراتب</label></div></div>
+    <div class="col-md-4"><div class="form-floating mb-3"><select name="status" class="form-control" required>@foreach (['pending', 'partial', 'paid', 'cancelled'] as $status)<option value="{{ $status }}" @selected(old('status', $payroll?->status ?? 'pending') === $status)>{{ __('clinic.statuses.' . $status) }}</option>@endforeach</select><label>الحالة</label></div></div>
+    <div class="col-md-3"><div class="form-floating mb-3"><input type="number" step="0.01" name="basic_salary" class="form-control" value="{{ old('basic_salary', $payroll?->basic_salary ?? 0) }}" required><label>الراتب الأساسي</label></div></div>
+    <div class="col-md-3"><div class="form-floating mb-3"><input type="number" step="0.01" name="allowances" class="form-control" value="{{ old('allowances', $payroll?->allowances ?? 0) }}" required><label>البدلات</label></div></div>
+    <div class="col-md-3"><div class="form-floating mb-3"><input type="number" step="0.01" name="deductions" class="form-control" value="{{ old('deductions', $payroll?->deductions ?? 0) }}" required><label>الخصومات</label></div></div>
+    <div class="col-md-3"><div class="form-floating mb-3"><input type="number" step="0.01" name="paid_amount" class="form-control" value="{{ old('paid_amount', $payroll?->paid_amount ?? 0) }}" required><label>المبلغ المدفوع</label></div></div>
+    <div class="col-md-4"><div class="form-floating mb-3"><select name="payment_method" class="form-control"><option value="">بدون دفع</option>@foreach (['cash', 'card', 'bank_transfer', 'other'] as $method)<option value="{{ $method }}" @selected(old('payment_method', $payroll?->payment_method) === $method)>{{ __('clinic.payment_methods.' . $method) }}</option>@endforeach</select><label>طريقة الدفع</label></div></div>
+    <div class="col-md-4"><div class="form-floating mb-3"><input type="datetime-local" name="paid_at" class="form-control" value="{{ old('paid_at', $payroll?->paid_at?->format('Y-m-d\TH:i')) }}"><label>تاريخ الدفع</label></div></div>
+    <div class="col-md-4"><div class="form-floating mb-3"><textarea name="notes" class="form-control" style="height: 90px" placeholder="ملاحظات">{{ old('notes', $payroll?->notes) }}</textarea><label>ملاحظات</label></div></div>
+</div>
+<button class="btn btn-primary"><i class="ri-save-line"></i> حفظ مسير الراتب</button>
+<a href="{{ route('payrolls.index') }}" class="btn btn-light">رجوع</a>

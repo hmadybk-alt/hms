@@ -9,21 +9,25 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 #[Fillable(['branch_id', 'name', 'code', 'status', 'description'])]
 class Section extends Model
 {
+    use BelongsToBranch, RecordsActivity;
     use SoftDeletes;
 
     /**
      * Relationships
      */
-
     public function branch()
     {
         return $this->belongsTo(Branch::class);
     }
 
+    public function doctors()
+    {
+        return $this->hasMany(Doctor::class);
+    }
+
     /**
      * Scopes
      */
-
     public function scopeActive($query)
     {
         return $query->where('status', 'active');
@@ -37,7 +41,6 @@ class Section extends Model
     /**
      * Business Methods
      */
-
     public function activate(): bool
     {
         return $this->update([
@@ -55,7 +58,6 @@ class Section extends Model
     /**
      * Helpers
      */
-
     public function isActive(): bool
     {
         return $this->status === 'active';

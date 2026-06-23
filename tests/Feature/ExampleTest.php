@@ -1,7 +1,9 @@
 <?php
 
-test('example', function () {
-    $response = $this->get('/');
+use App\Models\User;
 
-    $response->assertStatus(200);
+test('example', function () {
+    $response = $this->actingAs(User::factory()->create(['is_super_admin' => true]))->get('/');
+
+    $response->assertSuccessful();
 });

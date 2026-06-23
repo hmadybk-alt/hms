@@ -18,21 +18,64 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 ])]
 class Branch extends Model
 {
-    use SoftDeletes;
+    use RecordsActivity, SoftDeletes;
 
     /**
      * Relationships
      */
-
     public function sections()
     {
         return $this->hasMany(Section::class);
     }
 
+    public function doctors()
+    {
+        return $this->hasMany(Doctor::class);
+    }
+
+    public function users()
+    {
+        return $this->hasMany(User::class);
+    }
+
+    public function appointments()
+    {
+        return $this->hasMany(Appointment::class);
+    }
+
+    public function patients()
+    {
+        return $this->hasMany(Patient::class);
+    }
+
+    public function visits()
+    {
+        return $this->hasMany(Visit::class);
+    }
+
+    public function invoices()
+    {
+        return $this->hasMany(Invoice::class);
+    }
+
+    public function payrolls()
+    {
+        return $this->hasMany(Payroll::class);
+    }
+
+    public function medicines()
+    {
+        return $this->hasMany(Medicine::class);
+    }
+
+    public function medicalOrders()
+    {
+        return $this->hasMany(MedicalOrder::class);
+    }
+
     /**
      * Scopes
      */
-
     public function scopeActive($query)
     {
         return $query->where('status', 'active');
@@ -46,7 +89,6 @@ class Branch extends Model
     /**
      * Business Methods
      */
-
     public function activate(): bool
     {
         return $this->update([
@@ -64,7 +106,6 @@ class Branch extends Model
     /**
      * Helpers
      */
-
     public function isActive(): bool
     {
         return $this->status === 'active';

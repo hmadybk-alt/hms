@@ -27,6 +27,7 @@ class SectionController extends Controller
     public function create()
     {
         $branches = Branch::active()
+            ->when(! request()->user()->isSuperAdmin(), fn ($query) => $query->whereKey(request()->user()->effectiveBranchId()))
             ->orderBy('name')
             ->get();
 
@@ -38,6 +39,10 @@ class SectionController extends Controller
      */
     public function store(Request $request)
     {
+        if (! $request->user()->isSuperAdmin()) {
+            $request->merge(['branch_id' => $request->user()->effectiveBranchId()]);
+        }
+
         $validated = $request->validate([
             'branch_id' => ['required', 'exists:branches,id'],
 
@@ -79,6 +84,7 @@ class SectionController extends Controller
     public function edit(Section $section)
     {
         $branches = Branch::active()
+            ->when(! request()->user()->isSuperAdmin(), fn ($query) => $query->whereKey(request()->user()->effectiveBranchId()))
             ->orderBy('name')
             ->get();
 
@@ -90,6 +96,10 @@ class SectionController extends Controller
      */
     public function update(Request $request, Section $section)
     {
+        if (! $request->user()->isSuperAdmin()) {
+            $request->merge(['branch_id' => $request->user()->effectiveBranchId()]);
+        }
+
         $validated = $request->validate([
             'branch_id' => ['required', 'exists:branches,id'],
 

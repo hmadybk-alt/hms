@@ -70,8 +70,6 @@
                                         </form>
                                     @endif
 
-                                    <x-form-delete :route="'branches.destroy'" :id="$branch->id" :title="'حذف الفرع'"
-                                        :label="'حذف'" />
                                 </td>
                             </tr>
                         @empty

@@ -48,26 +48,3 @@
 
 <!-- Custom JS -->
 <script src="{{ asset('assets/js/custom.js') }}"></script>
-
-{{-- sweet alert 2 --}}
-<script src="{{ asset('assets/plugins/sweeetalerts/dist/sweetalert2.all.min.js') }}"></script>
-
-<script>
-    $('.delete-button').on('click', function(e) {
-        e.preventDefault();
-        Swal.fire({
-            title: 'هل انت متأكد من أنك تريد حذف السجل ؟',
-            text: 'لا يمكن التراجع عن عملية الحذف',
-            icon: 'warning',
-            showCancelButton: true,
-            confirmButtonColor: '#d33',
-            cancelButtonColor: '#3085d6',
-            confirmButtonText: 'نعم قم بالحذف',
-            cancelButtonText: 'الغاء',
-        }).then((result) => {
-            if (result.isConfirmed) {
-                $(this).closest('.form-delete').submit();
-            }
-        });
-    });
-</script>

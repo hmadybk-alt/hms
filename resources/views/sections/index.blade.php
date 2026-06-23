@@ -68,7 +68,6 @@
                                         </form>
                                     @endif
 
-                                    <x-form-delete :route="'sections.destroy'" :id="$section->id" title="حذف القسم" label="حذف" />
                                 </td>
                             </tr>
                         @empty

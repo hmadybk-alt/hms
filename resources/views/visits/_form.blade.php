@@ -1,0 +1,14 @@
+@csrf
+<div class="row">
+    <div class="col-md-4"><div class="form-floating mb-3"><select name="patient_id" class="form-control" required><option value="">اختر المريض</option>@foreach ($patients as $patient)<option value="{{ $patient->id }}" @selected(old('patient_id', $visit?->patient_id) == $patient->id)>{{ $patient->name }}</option>@endforeach</select><label>المريض</label></div></div>
+    <div class="col-md-4"><div class="form-floating mb-3"><select name="doctor_id" class="form-control" required><option value="">اختر الطبيب</option>@foreach ($doctors as $doctor)<option value="{{ $doctor->id }}" @selected(old('doctor_id', $visit?->doctor_id) == $doctor->id)>{{ $doctor->name }}</option>@endforeach</select><label>الطبيب</label></div></div>
+    <div class="col-md-4"><div class="form-floating mb-3"><select name="appointment_id" class="form-control"><option value="">بدون موعد مرتبط</option>@foreach ($appointments as $appointment)<option value="{{ $appointment->id }}" @selected(old('appointment_id', $visit?->appointment_id) == $appointment->id)>{{ $appointment->starts_at->format('Y-m-d H:i') }} - {{ $appointment->patient->name }}</option>@endforeach</select><label>الموعد المرتبط</label></div></div>
+    <div class="col-md-4"><div class="form-floating mb-3"><input type="datetime-local" name="visited_at" class="form-control" value="{{ old('visited_at', $visit?->visited_at?->format('Y-m-d\TH:i') ?? now()->format('Y-m-d\TH:i')) }}" required><label>وقت الزيارة</label></div></div>
+    <div class="col-md-4"><div class="form-floating mb-3"><input type="date" name="follow_up_date" class="form-control" value="{{ old('follow_up_date', $visit?->follow_up_date?->format('Y-m-d')) }}"><label>موعد المتابعة</label></div></div>
+    <div class="col-md-6"><div class="form-floating mb-3"><textarea name="chief_complaint" class="form-control" style="height: 110px" placeholder="الشكوى">{{ old('chief_complaint', $visit?->chief_complaint) }}</textarea><label>الشكوى الرئيسية</label></div></div>
+    <div class="col-md-6"><div class="form-floating mb-3"><textarea name="diagnosis" class="form-control" style="height: 110px" placeholder="التشخيص">{{ old('diagnosis', $visit?->diagnosis) }}</textarea><label>التشخيص</label></div></div>
+    <div class="col-md-6"><div class="form-floating mb-3"><textarea name="treatment_plan" class="form-control" style="height: 110px" placeholder="الخطة العلاجية">{{ old('treatment_plan', $visit?->treatment_plan) }}</textarea><label>الخطة العلاجية</label></div></div>
+    <div class="col-md-6"><div class="form-floating mb-3"><textarea name="notes" class="form-control" style="height: 110px" placeholder="ملاحظات">{{ old('notes', $visit?->notes) }}</textarea><label>ملاحظات</label></div></div>
+</div>
+<button class="btn btn-primary"><i class="ri-save-line"></i> حفظ الزيارة</button>
+<a href="{{ route('visits.index') }}" class="btn btn-light">رجوع</a>
